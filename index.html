@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ディーエフェクト | 広告サービス・不動産リフォーム集客支援</title>
+  <meta name="description" content="ディーエフェクトは、広告サービス、不動産（賃貸・売買）、リフォーム業界の集客支援と顧客紹介に特化した事業パートナーです。">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* ============================================================
+       D-EFFECT — Design System
+       Philosophy: Refined Minimalism × Editorial
+       Colors: Deep Navy base / Cobalt Blue + Emerald accents
+       Typography: Cormorant Garamond (display) + Montserrat (en) + Noto Sans JP (body)
+       Layout: Asymmetric left-anchored grid, generous whitespace
+    ============================================================ */
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #080e1d;
+      --navy-2: #0f172a;
+      --navy-3: #1e293b;
+      --navy-4: #334155;
+      --blue:   #2563eb;
+      --blue-l: #3b82f6;
+      --green:  #059669;
+      --green-l:#10b981;
+      --gold:   #d97706;
+      --white:  #ffffff;
+      --off:    #f8fafc;
+      --slate1: #f1f5f9;
+      --slate2: #e2e8f0;
+      --slate3: #cbd5e1;
+      --slate4: #94a3b8;
+      --slate5: #64748b;
+      --slate6: #475569;
+      --text:   #0f172a;
+
+      --font-display: 'Cormorant Garamond', 'Noto Serif JP', Georgia, serif;
+      --font-en:      'Montserrat', sans-serif;
+      --font-body:    'Noto Sans JP', sans-serif;
+
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    html { font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--off);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ── Utilities ── */
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    @media (max-width: 768px) { .container { padding: 0 1.25rem; } }
+
+    .label-en {
+      font-family: var(--font-en);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .divider {
+      width: 3rem;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      border-radius: 2px;
+    }
+
+    /* ── Scroll animations ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ============================================================
+       HEADER
+    ============================================================ */
+    #site-header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      z-index: 100;
+      background: rgba(8, 14, 29, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+    }
+    #site-header.scrolled {
+      background: rgba(8, 14, 29, 0.98);
+      box-shadow: 0 4px 32px rgba(0,0,0,0.4);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    /* Logo */
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 1.125rem;
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    }
+    .logo-link:hover .logo-mark {
+      transform: scale(1.07);
+      box-shadow: 0 6px 24px rgba(37,99,235,0.5);
+    }
+    .logo-text { display: flex; flex-direction: column; }
+    .logo-name {
+      font-family: var(--font-en);
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: 0.12em;
+      color: var(--white);
+      line-height: 1;
+    }
+    .logo-sub {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      color: var(--slate4);
+      margin-top: 3px;
+    }
+
+    /* Desktop Nav */
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+    }
+    .desktop-nav a {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--slate3);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .desktop-nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--green-l);
+      transition: width 0.25s var(--ease-out);
+    }
+    .desktop-nav a:hover { color: var(--white); }
+    .desktop-nav a:hover::after { width: 100%; }
+    .nav-cta {
+      font-family: var(--font-en) !important;
+      font-size: 0.6875rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.08em !important;
+      padding: 0.625rem 1.375rem !important;
+      background: linear-gradient(135deg, var(--blue), var(--green)) !important;
+      color: var(--white) !important;
+      border-radius: 100px !important;
+      transition: opacity 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s !important;
+      box-shadow: 0 2px 12px rgba(37,99,235,0.3) !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover {
+      opacity: 0.9 !important;
+      transform: translateY(-1px) !important;
+      box-shadow: 0 6px 20px rgba(37,99,235,0.45) !important;
+    }
+
+    /* Mobile Menu */
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.375rem;
+      cursor: pointer;
+      padding: 0.25rem;
+    }
+    .mobile-menu {
+      display: none;
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 1.5rem 2rem 2rem;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu nav { display: flex; flex-direction: column; gap: 0; }
+    .mobile-menu a {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--slate3);
+      text-decoration: none;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--white); }
+    .mobile-menu .mobile-cta {
+      margin-top: 1.25rem;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      color: var(--white) !important;
+      border-radius: 10px;
+      text-align: center;
+      padding: 0.875rem !important;
+      border-bottom: none !important;
+      font-family: var(--font-en) !important;
+      font-size: 0.8125rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.06em !important;
+    }
+
+    @media (max-width: 900px) {
+      .desktop-nav { display: none; }
+      .menu-btn { display: block; }
+    }
+
+    /* ============================================================
+       HERO
+    ============================================================ */
+    #hero {
+      min-height: 100svh;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 10%, rgba(37,99,235,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 10% 85%, rgba(5,150,105,0.12) 0%, transparent 55%),
+        var(--navy);
+      padding-top: 72px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Grid overlay */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 50%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 5rem 0 6rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.375rem 0.875rem;
+      border-radius: 100px;
+      backdrop-filter: blur(8px);
+      margin-bottom: 1.75rem;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green-l);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.85); }
+    }
+    .hero-badge span {
+      font-family: var(--font-en);
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green-l);
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      background: linear-gradient(135deg, var(--blue-l), var(--green-l));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-lead {
+      font-size: 0.9375rem;
+      line-height: 1.9;
+      color: var(--slate3);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.875rem 2rem;
+      background: var(--blue);
+      color: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(37,99,235,0.35);
+      transition: background 0.2s, transform 0.2s var(--ease-out), box-shadow 0.2s;
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(37,99,235,0.5);
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-en);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0.875rem 2rem;
+      background: rgba(255,255,255,0.05);
+      color: var(--slate3);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      transition: background 0.2s, color 0.2s, transform 0.2s var(--ease-out);
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .btn-ghost:active { transform: scale(0.97); }
+
+    /* Hero visual card */
+    .hero-visual {
+      position: relative;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+      position: relative;
+    }
+    .hero-card-glow {
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.4), rgba(5,150,105,0.4));
+      border-radius: 22px;
+      filter: blur(24px);
+      opacity: 0.5;
+      z-index: -1;
+      animation: glow 4s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { opacity: 0.35; }
+      to   { opacity: 0.6; }
+    }
+
+    .hero-card-visual {
+      height: 260px;
+      background: var(--navy-2);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card-visual svg { width: 100%; height: 100%; }
+    .hero-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--navy-2) 0%, transparent 60%);
+    }
+    .hero-card-label {
+      position: absolute;
+      bottom: 1rem; left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-en);
+      font-size: 0.5625rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--slate5);
+      white-space: nowrap;
+    }
+
+    .hero-card-body { padding: 1.75rem 2rem 2rem; }
+    .hero-card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.625rem;
+    }
+    .hero-card-body p {
+      font-size: 0.8125rem;
+      line-height: 1.8;
+      color: var(--slate4);
+    }
+
+    /* Floating badges */
+    .float-badge {
+      position: absolute;
+      background: rgba(15,23,42,0.92);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      z-index: 10;
+    }
+    .float-badge-icon {
+      width: 36px; height: 36px;
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9375rem;
+      flex-shrink: 0;
+    }
+    .float-badge-text p:first-child {
+      font-size: 0.625rem;
+      color: var(--slate4);
+      line-height: 1;
+      margin-bottom: 3px;
+    }
+    .float-badge-text p:last-child {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .float-badge-tl { top: -1.25rem; left: -1.25rem; }
+    .float-badge-br { bottom: -1.25rem; right: -1.25rem; }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--slate5);
+    }
+    .scroll-hint span {
+      font-family: var(--font-en);
+      font-size: 0.5625rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .scroll-hint i { font-size: 0.75rem; animation: bounce 2s infinite; color: var(--green-l); }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(5px); }
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; padding: 3.5rem 0 4rem; }
+      .float-badge-tl { top: -0.75rem; left: -0.75rem; }
+      .float-badge-br { bottom: -0.75rem; right: -0.75rem; }
+      .scroll-hint { display: none; }
+    }
+
+    /* ============================================================
+       ABOUT
+    ============================================================ */
+    #about { padding: 7rem 0; background: var(--white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 5fr 7.5fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      width: 100%;
+      height: 460px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -1.25rem; left: -1.25rem;
+      width: 80px; height: 80px;
+      border-bottom: 3px solid var(--green);
+      border-left: 3px solid var(--green);
+      border-radius: 0 0 0 8px;
+      pointer-events: none;
+    }
+
+    .about-content { }
+    .about-content .label-en { color: var(--blue); margin-bottom: 0.875rem; display: block; }
+    .about-content .section-title { color: var(--text); margin-bottom: 1rem; }
+    .about-content .divider { margin-bottom: 1.75rem; }
+    .about-content p {
+      font-size: 0.9375rem;
+      line-height: 1.9;
+      color: var(--slate6);
+      margin-bottom: 1.125rem;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--slate2);
+    }
+    .about-feature {
+      display: flex;
+      gap: 0.875rem;
+      align-items: flex-start;
+    }
+    .about-feature-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .about-feature h4 {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+    .about-feature p {
+      font-size: 0.75rem;
+      line-height: 1.7;
+      color: var(--slate5);
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-img-wrap img { height: 300px; }
+    }
+
+    /* ============================================================
+       SERVICES
+    ============================================================ */
+    #services { padding: 7rem 0; background: var(--off); }
+
+    .section-header { margin-bottom: 4rem; }
+    .section-header .label-en { display: block; margin-bottom: 0.875rem; }
+    .section-header .section-title { margin-bottom: 0.875rem; }
+    .section-header .divider { margin-bottom: 1.25rem; }
+    .section-header p {
+      font-size: 0.9375rem;
+      line-height: 1.9;
+      color: var(--slate5);
+      max-width: 560px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--slate2);
+      border-radius: 16px;
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), border-color 0.25s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+      border-color: transparent;
+    }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.375rem;
+      margin-bottom: 1.5rem;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .service-card h3 {
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.875rem;
+      transition: color 0.2s;
+    }
+    .service-card p {
+      font-size: 0.8125rem;
+      line-height: 1.85;
+      color: var(--slate5);
+      flex: 1;
+    }
+    .service-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--slate2);
+      font-family: var(--font-en);
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate4);
+      transition: color 0.2s;
+    }
+
+    /* Card color variants */
+    .card-blue .service-icon { background: rgba(37,99,235,0.08); color: var(--blue); }
+    .card-blue:hover .service-icon { background: var(--blue); color: var(--white); }
+    .card-blue:hover h3 { color: var(--blue); }
+    .card-blue:hover .service-card-footer { color: var(--blue); }
+
+    .card-green .service-icon { background: rgba(5,150,105,0.08); color: var(--green); }
+    .card-green:hover .service-icon { background: var(--green); color: var(--white); }
+    .card-green:hover h3 { color: var(--green); }
+    .card-green:hover .service-card-footer { color: var(--green); }
+
+    .card-gold .service-icon { background: rgba(217,119,6,0.08); color: var(--gold); }
+    .card-gold:hover .service-icon { background: var(--gold); color: var(--white); }
+    .card-gold:hover h3 { color: var(--gold); }
+    .card-gold:hover .service-card-footer { color: var(--gold); }
+
+    /* Feature banner */
+    .services-banner {
+      background: linear-gradient(135deg, var(--navy-2) 0%, var(--navy-3) 100%);
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 6fr 6fr;
+      box-shadow: 0 16px 48px rgba(0,0,0,0.15);
+    }
+    .services-banner-content {
+      padding: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.25rem;
+    }
+    .services-banner-content .label-en { color: var(--green-l); }
+    .services-banner-content h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.3;
+    }
+    .services-banner-content p {
+      font-size: 0.875rem;
+      line-height: 1.9;
+      color: var(--slate3);
+    }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-family: var(--font-body);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      padding: 0.375rem 0.75rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 100px;
+      color: var(--slate3);
+    }
+    .services-banner-img {
+      position: relative;
+      min-height: 280px;
+    }
+    .services-banner-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .services-banner-img::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, var(--navy-2) 0%, transparent 40%);
+      z-index: 1;
+    }
+
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .services-banner { grid-template-columns: 1fr; }
+      .services-banner-img { min-height: 220px; }
+      .services-banner-img::before { background: linear-gradient(to bottom, var(--navy-2) 0%, transparent 40%); }
+      .services-banner-content { padding: 2.5rem 2rem; }
+    }
+
+    /* ============================================================
+       STRENGTHS
+    ============================================================ */
+    #strengths { padding: 7rem 0; background: var(--white); }
+
+    .strengths-header { margin-bottom: 5rem; }
+    .strengths-header .label-en { color: var(--blue); display: block; margin-bottom: 0.875rem; }
+    .strengths-header .section-title { margin-bottom: 0.875rem; }
+
+    .strength-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      padding-bottom: 5rem;
+      margin-bottom: 5rem;
+      border-bottom: 1px solid var(--slate2);
+    }
+    .strength-item:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+
+    .strength-item.reverse .strength-text { order: 1; }
+    .strength-item.reverse .strength-img  { order: 2; }
+
+    .strength-num {
+      font-family: var(--font-en);
+      font-size: 4.5rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.04em;
+    }
+    .strength-text h3 {
+      font-family: var(--font-body);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .strength-text p {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: var(--slate5);
+    }
+
+    .strength-img img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+      display: block;
+    }
+
+    @media (max-width: 900px) {
+      .strength-item { grid-template-columns: 1fr; gap: 2rem; }
+      .strength-item.reverse .strength-text { order: 2; }
+      .strength-item.reverse .strength-img  { order: 1; }
+      .strength-num { font-size: 3rem; }
+    }
+
+    /* ============================================================
+       PROFILE / REPRESENTATIVE
+    ============================================================ */
+    #profile {
+      padding: 7rem 0;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    #profile::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: -10%;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(37,99,235,0.1) 0%, transparent 70%);
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+    #profile::after {
+      content: '';
+      position: absolute;
+      bottom: -5%; right: -5%;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(5,150,105,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 5rem;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-message .label-en { color: var(--green-l); display: block; margin-bottom: 0.875rem; }
+    .profile-message .section-title { color: var(--white); margin-bottom: 0.875rem; }
+    .profile-message .divider { margin-bottom: 2rem; }
+
+    .profile-quote {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--white);
+      margin-bottom: 1.75rem;
+      line-height: 1.6;
+    }
+
+    .profile-message p {
+      font-size: 0.9rem;
+      line-height: 1.95;
+      color: var(--slate3);
+      margin-bottom: 1.125rem;
+    }
+
+    .profile-sig {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .profile-sig-label {
+      font-size: 0.6875rem;
+      color: var(--slate5);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.375rem;
+    }
+    .profile-sig-name {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .profile-sig-en {
+      font-family: var(--font-en);
+      font-size: 0.6875rem;
+      letter-spacing: 0.2em;
+      color: var(--green-l);
+    }
+
+    /* Overview panel */
+    .overview-panel {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 2.5rem;
+    }
+    .overview-panel h3 {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .overview-panel .divider { margin-bottom: 2rem; }
+
+    .overview-dl { display: flex; flex-direction: column; gap: 0; }
+    .overview-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1.125rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .overview-row:last-child { border-bottom: none; }
+    .overview-dt {
+      font-family: var(--font-en);
+      font-size: 0.5625rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--slate5);
+    }
+    .overview-dd {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.6;
+    }
+    .overview-dd ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .overview-dd ul li {
+      font-size: 0.8125rem;
+      color: var(--slate3);
+      padding-left: 1rem;
+      position: relative;
+    }
+    .overview-dd ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--slate5);
+      font-size: 0.6875rem;
+    }
+
+    @media (max-width: 900px) {
+      .profile-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+
+    /* ============================================================
+       CONTACT
+    ============================================================ */
+    #contact-info { padding: 7rem 0; background: var(--off); }
+
+    .contact-header { margin-bottom: 3.5rem; }
+    .contact-header .label-en { color: var(--blue); display: block; margin-bottom: 0.875rem; }
+    .contact-header .section-title { margin-bottom: 0.875rem; }
+    .contact-header .divider { margin-bottom: 1.25rem; }
+    .contact-header p {
+      font-size: 0.9375rem;
+      line-height: 1.9;
+      color: var(--slate5);
+      max-width: 600px;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--slate2);
+      border-radius: 20px;
+      padding: 3rem 3.5rem;
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.06);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+      flex: 1;
+    }
+    .contact-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+    .contact-icon-blue { background: rgba(37,99,235,0.08); color: var(--blue); }
+    .contact-icon-green { background: rgba(5,150,105,0.08); color: var(--green); }
+
+    .contact-item-label {
+      font-family: var(--font-en);
+      font-size: 0.5625rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--slate4);
+      margin-bottom: 0.375rem;
+    }
+    .contact-item-value {
+      font-family: var(--font-en);
+      font-size: clamp(1rem, 2vw, 1.375rem);
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-all;
+      margin-bottom: 0.25rem;
+    }
+    .contact-item-note {
+      font-size: 0.6875rem;
+      color: var(--slate4);
+      line-height: 1.6;
+    }
+
+    .contact-divider {
+      width: 1px;
+      height: 80px;
+      background: var(--slate2);
+      flex-shrink: 0;
+    }
+
+    .contact-area {
+      margin-top: 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .contact-area i { color: var(--green); font-size: 0.875rem; }
+    .contact-area p {
+      font-size: 0.8125rem;
+      color: var(--slate5);
+    }
+
+    @media (max-width: 768px) {
+      .contact-card { flex-direction: column; padding: 2rem 1.5rem; gap: 2rem; }
+      .contact-divider { width: 100%; height: 1px; }
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 3rem 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .footer-nav {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .footer-nav a {
+      font-size: 0.75rem;
+      color: var(--slate5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-nav a:hover { color: var(--white); }
+    .footer-copy {
+      font-family: var(--font-en);
+      font-size: 0.6875rem;
+      color: var(--slate6);
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 640px) {
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header id="site-header">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Logo -->
+        <a href="#" class="logo-link" aria-label="D-EFFECT トップへ">
+          <div class="logo-mark">D</div>
+          <div class="logo-text">
+            <span class="logo-name">D-EFFECT</span>
+            <span class="logo-sub">ディーエフェクト</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" aria-label="メインナビゲーション">
+          <a href="#about">私たちについて</a>
+          <a href="#services">事業内容</a>
+          <a href="#strengths">強み</a>
+          <a href="#profile">代表・概要</a>
+          <a href="#contact-info" class="nav-cta">ご相談はこちら</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button class="menu-btn" id="menu-btn" aria-label="メニューを開く" aria-expanded="false">
+          <i class="fa-solid fa-bars" id="menu-icon"></i>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav aria-label="モバイルナビゲーション">
+        <a href="#about">私たちについて</a>
+        <a href="#services">事業内容</a>
+        <a href="#strengths">強み</a>
+        <a href="#profile">代表・概要</a>
+        <a href="#contact-info" class="mobile-cta">ご相談はこちら</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Text -->
+        <div class="hero-text">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            <span>Business Growth Partner</span>
+          </div>
+
+          <h1 class="hero-h1">
+            集客と紹介の力で、<br>
+            <em>事業の成長曲線</em>を<br>
+            加速させる。
+          </h1>
+
+          <p class="hero-lead">
+            ディーエフェクトは、広告サービス、不動産（賃貸・売買）、リフォーム業界をはじめとする各種ビジネスの集客支援と顧客紹介に特化した事業パートナーです。無駄のない的確なアプローチで、確度の高い見込み客と貴社を繋ぎます。
+          </p>
+
+          <div class="hero-actions">
+            <a href="#services" class="btn-primary">
+              事業内容を見る
+              <i class="fa-solid fa-arrow-right" style="font-size:0.75rem;"></i>
+            </a>
+            <a href="#contact-info" class="btn-ghost">
+              ご相談窓口はこちら
+            </a>
+          </div>
+        </div>
+
+        <!-- Visual Card -->
+        <div class="hero-visual">
+          <div class="hero-card-glow"></div>
+
+          <!-- Floating badge TL -->
+          <div class="float-badge float-badge-tl">
+            <div class="float-badge-icon" style="background:rgba(16,185,129,0.15);color:#10b981;">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <div class="float-badge-text">
+              <p>集客効果</p>
+              <p>最大化へのアプローチ</p>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-card-visual">
+              <!-- Abstract network SVG -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                  <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#2563eb" stop-opacity="0.9"/>
+                    <stop offset="100%" stop-color="#059669" stop-opacity="0.9"/>
+                  </linearGradient>
+                  <filter id="glow">
+                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+                <!-- Grid -->
+                <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
+                  <line x1="0" y1="104" x2="800" y2="104"/>
+                  <line x1="0" y1="208" x2="800" y2="208"/>
+                  <line x1="0" y1="312" x2="800" y2="312"/>
+                  <line x1="0" y1="416" x2="800" y2="416"/>
+                  <line x1="133" y1="0" x2="133" y2="520"/>
+                  <line x1="266" y1="0" x2="266" y2="520"/>
+                  <line x1="400" y1="0" x2="400" y2="520"/>
+                  <line x1="533" y1="0" x2="533" y2="520"/>
+                  <line x1="666" y1="0" x2="666" y2="520"/>
+                </g>
+                <!-- Connection lines -->
+                <g stroke="url(#lg1)" stroke-width="2" opacity="0.6">
+                  <line x1="160" y1="160" x2="380" y2="110"/>
+                  <line x1="380" y1="110" x2="580" y2="240"/>
+                  <line x1="160" y1="160" x2="260" y2="340"/>
+                  <line x1="260" y1="340" x2="480" y2="380"/>
+                  <line x1="580" y1="240" x2="480" y2="380"/>
+                  <line x1="380" y1="110" x2="480" y2="380"/>
+                  <line x1="640" y1="140" x2="580" y2="240"/>
+                  <line x1="640" y1="140" x2="380" y2="110"/>
+                </g>
+                <!-- Nodes -->
+                <g filter="url(#glow)">
+                  <circle cx="160" cy="160" r="10" fill="#2563eb"/>
+                  <circle cx="380" cy="110" r="14" fill="#059669"/>
+                  <circle cx="580" cy="240" r="11" fill="#3b82f6"/>
+                  <circle cx="260" cy="340" r="16" fill="#10b981"/>
+                  <circle cx="480" cy="380" r="9"  fill="#2563eb"/>
+                  <circle cx="640" cy="140" r="8"  fill="#059669"/>
+                </g>
+                <!-- Halo rings -->
+                <circle cx="380" cy="110" r="26" fill="none" stroke="#059669" stroke-width="1" opacity="0.3"/>
+                <circle cx="260" cy="340" r="30" fill="none" stroke="#10b981" stroke-width="1" opacity="0.25"/>
+              </svg>
+              <div class="hero-card-overlay"></div>
+              <span class="hero-card-label">D-Effect Network Concept</span>
+            </div>
+            <div class="hero-card-body">
+              <h3>価値あるつながりを創る</h3>
+              <p>素晴らしいサービスを持ちながらも、届けるべき人に届いていない。そのギャップを、広告運用と強固な不動産・リフォーム領域の紹介ネットワークによって解決します。</p>
+            </div>
+          </div>
+
+          <!-- Floating badge BR -->
+          <div class="float-badge float-badge-br">
+            <div class="float-badge-icon" style="background:rgba(37,99,235,0.15);color:#3b82f6;">
+              <i class="fa-solid fa-handshake"></i>
+            </div>
+            <div class="float-badge-text">
+              <p>提携ネットワーク</p>
+              <p>厳選した顧客紹介</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <a href="#about" class="scroll-hint" aria-label="スクロールダウン">
+      <span>Scroll</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </a>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT
+  ============================================================ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Image -->
+        <div class="about-img-wrap reveal">
+          <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80"
+               alt="ビジネスコンサルティングの様子"
+               loading="lazy"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80';">
+          <div class="about-img-accent"></div>
+        </div>
+
+        <!-- Content -->
+        <div class="about-content reveal reveal-delay-1">
+          <span class="label-en">Mission</span>
+          <h2 class="section-title">
+            「つながり」を成果に変え、<br>確実な前進をサポートする。
+          </h2>
+          <div class="divider"></div>
+          <p>
+            多くの事業主様が抱える「良い商品・サービスがあるのに、求めているお客様に届かない」という課題。ディーエフェクトは、その隔たりを埋めるために誕生しました。
+          </p>
+          <p>
+            独自の広告ノウハウ、そして不動産賃貸・売買・リフォーム業界に深く根ざした紹介ネットワークを最大限に活かし、ただ単にアクセスを増やすだけではない、実際の成約・契約を見据えた「真の集客」をご提案します。
+          </p>
+
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon" style="background:rgba(5,150,105,0.1);color:var(--green);">
+                <i class="fa-regular fa-circle-check"></i>
+              </div>
+              <div>
+                <h4>確度の高い顧客紹介</h4>
+                <p>ターゲット層を明確に絞り込み、ニーズが顕在化している顧客層のみをご紹介します。</p>
+              </div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon" style="background:rgba(37,99,235,0.1);color:var(--blue);">
+                <i class="fa-regular fa-circle-check"></i>
+              </div>
+              <div>
+                <h4>広告運用・戦略支援</h4>
+                <p>限られた予算の中で最大限の効果を発揮するための広告設計・戦略を提供します。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SERVICES
+  ============================================================ -->
+  <section id="services">
+    <div class="container">
+
+      <div class="section-header reveal">
+        <span class="label-en" style="color:var(--green);">Services</span>
+        <h2 class="section-title">事業内容（ソリューション）</h2>
+        <div class="divider"></div>
+        <p>ディーエフェクトが提供する、集客支援とマーケティングサービス。貴社のビジネス特性に合わせて最適な手法をご提案します。</p>
+      </div>
+
+      <!-- Cards -->
+      <div class="services-grid">
+
+        <div class="service-card card-blue reveal reveal-delay-1">
+          <div>
+            <div class="service-icon">
+              <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <h3>広告サービス</h3>
+            <p>Web広告（Google・Yahoo・各種SNS）をはじめとするメディア戦略を設計。ターゲットユーザーの行動心理に基づき、費用対効果を最適化した広告配信とデータ分析を実施します。</p>
+          </div>
+          <div class="service-card-footer">
+            <span>Web広告 / メディア選定 / 分析</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </div>
+
+        <div class="service-card card-green reveal reveal-delay-2">
+          <div>
+            <div class="service-icon">
+              <i class="fa-solid fa-house-laptop"></i>
+            </div>
+            <h3>不動産・リフォーム集客支援</h3>
+            <p>不動産賃貸、売買、リフォーム会社に特化した専門的な集客プラン。独自の集客ノウハウで地域密着型の反響を獲得し、お問い合わせや現地見学会への来場を最大化させます。</p>
+          </div>
+          <div class="service-card-footer">
+            <span>反響獲得 / 地域集客 / イベント販促</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </div>
+
+        <div class="service-card card-gold reveal reveal-delay-3">
+          <div>
+            <div class="service-icon">
+              <i class="fa-solid fa-people-arrows"></i>
+            </div>
+            <h3>顧客紹介・パートナー紹介</h3>
+            <p>弊社が築き上げたアライアンスネットワークをもとに、すでにニーズの確立した顧客をスムーズにご紹介。ミスマッチのない成約率の高いマッチングを提供します。</p>
+          </div>
+          <div class="service-card-footer">
+            <span>ビジネスマッチング / 送客支援</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Banner -->
+      <div class="services-banner reveal">
+        <div class="services-banner-content">
+          <span class="label-en">Specialized Field</span>
+          <h3>不動産・住まい領域の支援に<br>自信があります</h3>
+          <p>
+            賃貸仲介、売買仲介、リフォーム施工会社様など、住まいに関わる企業の集客は、一般的な商材とは異なる独自の「タイミング」と「ターゲット選定」が求められます。ディーエフェクトでは、確度の高い顧客導線設計により、質の高い見込み客獲得に貢献します。
+          </p>
+          <div class="tag-list">
+            <span class="tag">不動産賃貸・売買</span>
+            <span class="tag">戸建て・マンションリフォーム</span>
+            <span class="tag">地域密着型マーケティング</span>
+          </div>
+        </div>
+        <div class="services-banner-img">
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80"
+               alt="モダンな不動産・物件イメージ"
+               loading="lazy"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80';">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       STRENGTHS
+  ============================================================ -->
+  <section id="strengths">
+    <div class="container">
+
+      <div class="strengths-header reveal">
+        <span class="label-en">Why Choose Us</span>
+        <h2 class="section-title">ディーエフェクトが選ばれる理由</h2>
+        <div class="divider"></div>
+      </div>
+
+      <!-- Strength 01 -->
+      <div class="strength-item">
+        <div class="strength-text reveal">
+          <div class="strength-num" style="color:rgba(37,99,235,0.18);">01</div>
+          <h3>不動産・リフォーム業界に特化した深い知見</h3>
+          <p>
+            一般的な広告代理店と異なり、不動産賃貸・売買・リフォームの分野において多くの実務的知見・背景を熟知しています。そのため、業界特有の専門用語やユーザーの心理、法規制、エリア性などの重要ポイントを捉えた、高確度なマーケティング支援・ご紹介が可能です。
+          </p>
+        </div>
+        <div class="strength-img reveal reveal-delay-1">
+          <img src="https://images.unsplash.com/photo-1460472178825-e5240623afd5?auto=format&fit=crop&w=800&q=80"
+               alt="不動産業界の専門知識"
+               loading="lazy"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80';">
+        </div>
+      </div>
+
+      <!-- Strength 02 -->
+      <div class="strength-item reverse">
+        <div class="strength-img reveal">
+          <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80"
+               alt="迅速なビジネスコミュニケーション"
+               loading="lazy"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80';">
+        </div>
+        <div class="strength-text reveal reveal-delay-1">
+          <div class="strength-num" style="color:rgba(5,150,105,0.18);">02</div>
+          <h3>少数精鋭ならではの、迅速かつ柔軟な対応</h3>
+          <p>
+            大企業にありがちな「担当窓口と運用者が異なり話が伝わらない」「対応に時間がかかる」といった不満とは無縁です。ディーエフェクトは迅速なコミュニケーションと柔軟な意思決定により、日々変化する現場のニーズに即時対応します。
+          </p>
+        </div>
+      </div>
+
+      <!-- Strength 03 -->
+      <div class="strength-item">
+        <div class="strength-text reveal">
+          <div class="strength-num" style="color:rgba(217,119,6,0.18);">03</div>
+          <h3>ただの広告配信で終わらない成果への伴走</h3>
+          <p>
+            私たちの役割は、広告予算を消費したり、単に数字上のアクセスを増やしたりすることではありません。それが実際に「案件の成約」「顧客のご紹介」にどれだけ結びついたか、ビジネスの売上に貢献できたかを常に重視し、持続的な改善策を伴走支援いたします。
+          </p>
+        </div>
+        <div class="strength-img reveal reveal-delay-1">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80"
+               alt="成果へのパートナーシップ"
+               loading="lazy"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80';">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PROFILE / REPRESENTATIVE
+  ============================================================ -->
+  <section id="profile">
+    <div class="container">
+      <div class="profile-grid">
+
+        <!-- Message -->
+        <div class="profile-message reveal">
+          <span class="label-en">Message</span>
+          <h2 class="section-title">代表メッセージ</h2>
+          <div class="divider"></div>
+
+          <p class="profile-quote">
+            「本当に求める人」と「本当に提供できる人」が出会う世界へ。
+          </p>
+
+          <p>
+            現代のビジネス環境において、情報や広告は溢れかえっています。しかしその一方で、適切なサービスを持つ企業と、本当にそれを必要としている顧客との幸福なマッチングは、いまだに容易ではありません。
+          </p>
+          <p>
+            特に、人生や生活に大きな影響を与える「不動産」や「リフォーム」、あるいは効果的な「広告サービス」の選定においては、正しい選択、そしてお互いの信頼関係が最も重要です。
+          </p>
+          <p>
+            私たちディーエフェクトは、これまでに培ってきた集客力・マーケティングスキルを駆使し、クライアント企業様の価値を正しく顧客へ届け、信頼をベースにした集客・顧客紹介の仕組みを提供し続けます。
+          </p>
+          <p>
+            皆様のビジネスのポテンシャルを最大限に広げ、共に発展していくための頼れるパートナーとして、一歩一歩誠実に歩んでまいります。
+          </p>
+
+          <div class="profile-sig">
+            <p class="profile-sig-label">ディーエフェクト 代表者</p>
+            <p class="profile-sig-name">細見 雄一</p>
+            <p class="profile-sig-en">Yuichi Hosomi</p>
+          </div>
+        </div>
+
+        <!-- Overview Panel -->
+        <div class="overview-panel reveal reveal-delay-2">
+          <h3>事業概要</h3>
+          <div class="divider"></div>
+          <dl class="overview-dl">
+            <div class="overview-row">
+              <dt class="overview-dt">屋号</dt>
+              <dd class="overview-dd">ディーエフェクト</dd>
+            </div>
+            <div class="overview-row">
+              <dt class="overview-dt">代表者</dt>
+              <dd class="overview-dd">細見 雄一</dd>
+            </div>
+            <div class="overview-row">
+              <dt class="overview-dt">所在地</dt>
+              <dd class="overview-dd">
+                〒553-0003<br>
+                大阪府大阪市福島区
+              </dd>
+            </div>
+            <div class="overview-row">
+              <dt class="overview-dt">事業内容</dt>
+              <dd class="overview-dd">
+                <ul>
+                  <li>広告サービス</li>
+                  <li>不動産賃貸、売買の集客支援</li>
+                  <li>リフォーム会社の集客支援・顧客紹介</li>
+                  <li>ビジネスマッチング支援</li>
+                </ul>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT
+  ============================================================ -->
+  <section id="contact-info">
+    <div class="container">
+
+      <div class="contact-header reveal">
+        <span class="label-en">Contact</span>
+        <h2 class="section-title">集客・顧客紹介に関するご相談はこちら</h2>
+        <div class="divider"></div>
+        <p>
+          事業推進、集客力強化、ターゲットを絞り込んだ顧客紹介についてのご相談・ご質問等、どうぞお気軽にお問い合わせください。現在、初回無料相談を実施しております。
+        </p>
+      </div>
+
+      <!--
+      <div class="contact-card reveal reveal-delay-1">
+
+        -- Phone --
+        <div class="contact-item">
+          <div class="contact-icon contact-icon-blue">
+            <i class="fa-solid fa-phone-volume"></i>
+          </div>
+          <div>
+            <p class="contact-item-label">お電話でのお問い合わせ</p>
+            -- ★ 電話番号を差し替えてください --
+            <p class="contact-item-value">06-XXXX-XXXX</p>
+            <p class="contact-item-note">受付時間：平日 10:00〜18:00（土日祝除く）</p>
+          </div>
+        </div>
+
+        <div class="contact-divider"></div>
+
+        -- Email --
+        <div class="contact-item">
+          <div class="contact-icon contact-icon-green">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div>
+            <p class="contact-item-label">メールでのお問い合わせ</p>
+            -- ★ メールアドレスを差し替えてください --
+            <p class="contact-item-value">info@d-effect-osaka.example.com</p>
+            <p class="contact-item-note">24時間受付（原則、2営業日以内にご返信いたします）</p>
+          </div>
+        </div>
+      </div>
+      -->
+
+      <div class="contact-area reveal reveal-delay-2">
+        <i class="fa-solid fa-location-dot"></i>
+        <p>大阪府大阪市福島区を拠点に、関西エリアをはじめ、オンライン等で全国の事業者様を支援しております。</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+
+        <!-- Logo -->
+        <a href="#" class="logo-link" aria-label="D-EFFECT トップへ">
+          <div class="logo-mark" style="width:32px;height:32px;font-size:0.9375rem;border-radius:8px;">D</div>
+          <span class="logo-name" style="font-size:0.9375rem;">D-EFFECT</span>
+        </a>
+
+        <!-- Nav -->
+        <nav class="footer-nav" aria-label="フッターナビゲーション">
+          <a href="#about">私たちについて</a>
+          <a href="#services">事業内容</a>
+          <a href="#strengths">強み</a>
+          <a href="#profile">代表・概要</a>
+        </nav>
+
+        <!-- Copyright -->
+        <p class="footer-copy">&copy; 2026 D-EFFECT. All Rights Reserved.</p>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       SCRIPTS
+  ============================================================ -->
+  <script>
+    /* ── Mobile Menu ── */
+    const menuBtn    = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon   = document.getElementById('menu-icon');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', isOpen);
+      mobileMenu.setAttribute('aria-hidden', !isOpen);
+      menuIcon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        menuIcon.className = 'fa-solid fa-bars';
+      });
+    });
+
+    /* ── Header scroll state ── */
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    /* ── Scroll reveal ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer  = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
